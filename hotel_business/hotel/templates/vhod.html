@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Вход в систему</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="header">
+        <div class="menu">
+            <h2>Гостиница</h2>
+            <a href="/">На главную</a>
+        </div>
+    </div>
+
+    <div class="main">
+        <div class="login-form">
+            <h3 class="text-center">Вход в систему</h3>
+
+            <form method="post">
+                <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}">
+
+                <div class="form-group">
+                    <label>Логин:</label>
+                    <input type="text" name="username" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Пароль:</label>
+                    <input type="password" name="password" required>
+                </div>
+
+                <button type="submit" class="button">Войти</button>
+            </form>
+
+            <div class="text-center" style="margin-top: 15px;">
+                <small>Нет аккаунта? зарегистрируйся</small>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

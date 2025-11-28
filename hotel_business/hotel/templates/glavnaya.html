@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Гостиница</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="header">
+        <div class="menu">
+            <h2>Гостиница</h2>
+            <a href="/vhod/">Войти</a>
+        </div>
+    </div>
+
+    <div class="main">
+        <h1>Услуги</h1>
+
+       <div class="services">
+    {% for service in services %}
+    <div class="service">
+        <h3>{{ service.name }}</h3>
+        <p>{{ service.description }}</p>
+        <p><strong>Цена:</strong> {{ service.cost }} руб</p>
+    </div>
+    {% empty %}
+    <div class="service">
+        <h3>Услуг нет</h3>
+        <p>Пожалуйста, зайдите позже</p>
+    </div>
+    {% endfor %}
+</div>
+
+        <div class="info-block">
+            <h3>Для бронирования номера</h3>
+            <a href="/vhod/" class="button">Войти в систему</a>
+        </div>
+    </div>
+</body>
+</html>

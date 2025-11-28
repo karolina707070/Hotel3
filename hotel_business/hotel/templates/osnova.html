@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block zagolovok %}Гостиница{% endblock %}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="header">
+        <div class="menu">
+            <a href="{% url 'home' %}" class="logo">Гостиница</a>
+            <div class="nav-links">
+                {% if user.is_authenticated %}
+                    <span class="user-name">Здравствуй, {{ user.username }}</span>
+                    <a href="{% url 'logout' %}" class="nav-link">Выйти</a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="nav-link">Войти</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        {% block soderzhimoye %}{% endblock %}
+    </div>
+</body>
+</html>
